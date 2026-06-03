@@ -807,6 +807,10 @@ section {
   color: #fff;
 }
 
+.card:hover .card-icon img {
+  filter: brightness(0) invert(1);
+}
+
 .card-title {
   font-size: 1.25rem;
   margin-bottom: 1rem;
