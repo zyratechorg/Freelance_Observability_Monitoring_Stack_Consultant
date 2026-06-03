@@ -229,7 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         portfolioItems.forEach(item => {
           if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
-            item.style.display = 'block';
+            item.style.display = 'flex';
             // Trigger animation
             setTimeout(() => {
               item.style.opacity = '1';
