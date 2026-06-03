@@ -38,7 +38,7 @@
     }
     .countdown-num {
       font-size: 3rem;
-      font-weight: 800;
+      font-weight: 500;
       color: var(--secondary-color);
       font-family: var(--font-mono);
       line-height: 1;
@@ -49,7 +49,7 @@
       color: var(--text-light);
       text-transform: uppercase;
       letter-spacing: 2px;
-      font-weight: 600;
+      font-weight: 500;
     }
     
     .server-rack {
@@ -104,7 +104,17 @@
         <li><a href="index.html">Home 1</a></li>
         <li><a href="home-2.html">Home 2</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="services.html">Services</a></li>
+        <li class="nav-dropdown">
+          <a href="services.html" class="nav-dropdown-toggle">Services <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="services.html"><i class="fas fa-layer-group"></i> All Services</a></li>
+            <li><a href="services-details.html?service=prometheus"><i class="fas fa-chart-bar"></i> Prometheus Setup</a></li>
+            <li><a href="services-details.html?service=grafana"><i class="fas fa-th-large"></i> Grafana Design</a></li>
+            <li><a href="services-details.html?service=logging"><i class="fas fa-stream"></i> Logging Pipelines</a></li>
+            <li><a href="services-details.html?service=slo"><i class="fas fa-shield-alt"></i> SLI/SLO Consulting</a></li>
+            <li><a href="services-details.html?service=kubernetes"><i class="fab fa-docker"></i> Kubernetes Monitoring</a></li>
+          </ul>
+        </li>
         <li><a href="portfolio.html">Portfolio</a></li>
         <li><a href="pricing.html">Pricing</a></li>
         <li><a href="contact.html">Contact</a></li>
@@ -131,8 +141,8 @@
     <div class="grid-2 container" style="align-items: center;">
       <div style="text-align: left;">
         <span class="badge" style="margin-bottom: 1rem;">System Maintenance</span>
-        <h1 style="margin-bottom: 1rem;">Upgrading Our <span class="text-gradient">Infrastructure</span></h1>
-        <p style="font-size: 1.2rem; margin-bottom: 2rem;">We're currently deploying a major update to our observability portal. The system will be back online shortly with enhanced metrics and brand new dashboards.</p>
+        <h1 style="margin-bottom: 1rem;">Upgrading My <span class="text-gradient">Infrastructure</span></h1>
+        <p style="font-size: 1.2rem; margin-bottom: 2rem;">I'm currently deploying a major update to my observability portal. The system will be back online shortly with enhanced metrics and brand new dashboards.</p>
         
         <div class="countdown-grid" style="justify-content: flex-start;">
           <div class="countdown-item tilt-card">
@@ -153,7 +163,7 @@
           </div>
         </div>
 
-        <p style="margin-bottom: 1rem;">Get notified when we're back online:</p>
+        <p style="margin-bottom: 1rem;">Get notified when I'm back online:</p>
         <form style="display: flex; gap: 1rem; max-width: 400px;" onsubmit="event.preventDefault(); alert('Subscribed!');">
           <input type="email" class="form-control" placeholder="Enter your email" required>
           <button type="submit" class="btn btn-primary">Subscribe</button>
@@ -199,7 +209,7 @@
           <a href="index.html" class="brand" style="margin-bottom: 1.5rem; display: inline-flex;">
             <i class="fas fa-chart-line"></i> SRE Consult
           </a>
-          <p>Premium SRE + DevOps + Monitoring + Observability Portfolio & Consulting. We ensure your infrastructure runs 24/7 with zero downtime.</p>
+          <p>Premium SRE + DevOps + Monitoring + Observability Portfolio & Consulting. I ensure your infrastructure runs 24/7 with zero downtime.</p>
           <div class="social-links">
             <a href="#"><i class="fab fa-facebook-f"></i></a>
             <a href="#"><i class="fab fa-instagram"></i></a>
@@ -210,11 +220,11 @@
         <div class="footer-col">
           <h4>Quick Links</h4>
           <ul class="footer-links">
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="services.html">Our Services</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="services.html">My Services</a></li>
             <li><a href="portfolio.html">Portfolio</a></li>
             <li><a href="pricing.html">Pricing Plans</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="contact.html">Contact Me</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -264,9 +274,13 @@
 
       if (distance < 0) {
         clearInterval(timer);
-        document.querySelector(".countdown-grid").innerHTML = "<h2>We are Live!</h2>";
+        document.querySelector(".countdown-grid").innerHTML = "<h2>I am Live!</h2>";
       }
     }, 1000);
   </script>
 </body>
 </html>
+
+
+
+

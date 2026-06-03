@@ -63,3 +63,23 @@
     left: auto;
   }
 }
+
+/* Timeline RTL */
+[dir="rtl"] .timeline-container {
+  text-align: right;
+}
+
+[dir="rtl"] .timeline-line {
+  left: auto;
+  right: 20px;
+}
+
+[dir="rtl"] .timeline-item {
+  padding-left: 0;
+  padding-right: 50px;
+}
+
+[dir="rtl"] .timeline-dot {
+  left: auto;
+  right: 11px;
+}

@@ -55,7 +55,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
+      font-weight: 500;
       box-shadow: var(--shadow-md);
       z-index: 2;
     }
@@ -116,7 +116,17 @@
         <li><a href="index.html">Home 1</a></li>
         <li><a href="home-2.html">Home 2</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="services.html" class="active">Services</a></li>
+        <li class="nav-dropdown">
+          <a href="services.html" class="nav-dropdown-toggle active">Services <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="services.html"><i class="fas fa-layer-group"></i> All Services</a></li>
+            <li><a href="services-details.html?service=prometheus"><i class="fas fa-chart-bar"></i> Prometheus Setup</a></li>
+            <li><a href="services-details.html?service=grafana"><i class="fas fa-th-large"></i> Grafana Design</a></li>
+            <li><a href="services-details.html?service=logging"><i class="fas fa-stream"></i> Logging Pipelines</a></li>
+            <li><a href="services-details.html?service=slo"><i class="fas fa-shield-alt"></i> SLI/SLO Consulting</a></li>
+            <li><a href="services-details.html?service=kubernetes"><i class="fab fa-docker"></i> Kubernetes Monitoring</a></li>
+          </ul>
+        </li>
         <li><a href="portfolio.html">Portfolio</a></li>
         <li><a href="pricing.html">Pricing</a></li>
         <li><a href="contact.html">Contact</a></li>
@@ -144,10 +154,10 @@
     style="min-height: 60vh; display: flex; align-items: center; text-align: center; background-image: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1600'); background-size: cover; background-position: center;">
     <div class="container">
       <div class="hero-text" style="width: 100%;">
-        <span class="badge" style="margin-bottom: 1.5rem;">What We Do</span>
+        <span class="badge" style="margin-bottom: 1.5rem;">What I Do</span>
         <h1 style="color: #fff; margin-bottom: 1.5rem;">Enterprise <span class="text-gradient">Observability</span>
           Solutions</h1>
-        <p style="max-width: 750px; margin: 0 auto; font-size: 1.15rem; color: rgba(255, 255, 255, 0.9);">We design,
+        <p style="max-width: 750px; margin: 0 auto; font-size: 1.15rem; color: rgba(255, 255, 255, 0.9);">I design,
           build, and maintain high-performance monitoring stacks for cloud-native ecosystems, ensuring you never miss a
           critical alert.</p>
       </div>
@@ -168,8 +178,8 @@
       <div>
         <span class="section-subtitle">Strategic Planning</span>
         <h2 style="margin-bottom: 1.5rem;">Observability Architecture Consulting</h2>
-        <p style="margin-bottom: 2rem; font-size: 1.1rem;">Before touching a single line of configuration, we analyze
-          your entire topology. We map out your microservices, identify critical user journeys, and establish a baseline
+        <p style="margin-bottom: 2rem; font-size: 1.1rem;">Before touching a single line of configuration, I analyze
+          your entire topology. I map out your microservices, identify critical user journeys, and establish a baseline
           for your monitoring needs.</p>
         <ul style="list-style: none;">
           <li style="margin-bottom: 1.25rem; display: flex; align-items: center;"><i class="fas fa-check-circle"
@@ -244,7 +254,7 @@
         </div>
         <div class="card-content">
           <h3 class="card-title">SLI/SLO Consulting</h3>
-          <p class="card-desc">Data-driven reliability engineering. We define measurable indicators and achievable
+          <p class="card-desc">Data-driven reliability engineering. I define measurable indicators and achievable
             objectives to balance speed and stability.</p>
           <div class="card-action">
             <a href="services-details.html?service=slo" class="btn btn-outline">Read More</a>
@@ -259,7 +269,7 @@
     <div class="container text-center">
       <span class="section-subtitle" style="color: var(--accent-color);">Cloud Native</span>
       <h2 style="margin-bottom: 2rem;">Advanced Kubernetes Monitoring</h2>
-      <p style="max-width: 700px; margin: 0 auto 3rem;">We implement Kube-State-Metrics,
+      <p style="max-width: 700px; margin: 0 auto 3rem;">I implement Kube-State-Metrics,
         cAdvisor, and custom controllers to give you x-ray vision into your pods, nodes, and deployments.</p>
 
       <div class="grid-4 grid-flush"
@@ -317,8 +327,8 @@
   <!-- Section 5: Delivery Process (Workflow) -->
   <section class="reveal container" style="position: relative; padding-bottom: 8rem; margin-top: 8rem;">
     <div class="section-header text-center">
-      <span class="section-subtitle">Our Methodology</span>
-      <h2>How We Deliver</h2>
+      <span class="section-subtitle">My Methodology</span>
+      <h2>How I Deliver</h2>
       <p>A structured, data-driven approach to transforming your monitoring stack.</p>
     </div>
 
@@ -337,7 +347,7 @@
             </div>
             <div>
               <h3>Audit & Gap Analysis</h3>
-              <p style="margin: 0;">We review your current telemetry tools, identify missing data points, and document
+              <p style="margin: 0;">I review your current telemetry tools, identify missing data points, and document
                 performance bottlenecks across your entire stack.</p>
             </div>
           </div>
@@ -358,7 +368,7 @@
             <div class="process-icon" style="color: var(--accent-color);"><i class="fas fa-drafting-compass"></i></div>
             <div>
               <h3>Architecture Design</h3>
-              <p style="margin: 0;">We architect a resilient, scalable monitoring stack using Infrastructure as Code
+              <p style="margin: 0;">I architect a resilient, scalable monitoring stack using Infrastructure as Code
                 (Terraform/Helm) tailored to your scale.</p>
             </div>
           </div>
@@ -394,7 +404,7 @@
             <div class="process-icon" style="color: #f59e0b;"><i class="fas fa-chalkboard-user"></i></div>
             <div>
               <h3>Training & Handover</h3>
-              <p style="margin: 0;">We don't just build and leave. We train your engineers on how to query, debug, and
+              <p style="margin: 0;">I don't just build and leave. I train your engineers on how to query, debug, and
                 maintain the system indefinitely.</p>
             </div>
           </div>
@@ -411,7 +421,7 @@
           <a href="index.html" class="brand" style="margin-bottom: 1.5rem; display: inline-flex;">
             <i class="fas fa-chart-line"></i> SRE Consult
           </a>
-          <p>Premium SRE + DevOps + Monitoring + Observability Portfolio & Consulting. We ensure your infrastructure
+          <p>Premium SRE + DevOps + Monitoring + Observability Portfolio & Consulting. I ensure your infrastructure
             runs 24/7 with zero downtime.</p>
           <div class="social-links">
             <a href="#"><i class="fab fa-facebook-f"></i></a>
@@ -423,11 +433,11 @@
         <div class="footer-col">
           <h4>Quick Links</h4>
           <ul class="footer-links">
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="services.html">Our Services</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="services.html">My Services</a></li>
             <li><a href="portfolio.html">Portfolio</a></li>
             <li><a href="pricing.html">Pricing Plans</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="contact.html">Contact Me</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -460,3 +470,5 @@
 </body>
 
 </html>
+
+

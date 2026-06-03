@@ -25,7 +25,17 @@
         <li><a href="index.html">Home 1</a></li>
         <li><a href="home-2.html">Home 2</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="services.html">Services</a></li>
+        <li class="nav-dropdown">
+          <a href="services.html" class="nav-dropdown-toggle">Services <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="services.html"><i class="fas fa-layer-group"></i> All Services</a></li>
+            <li><a href="services-details.html?service=prometheus"><i class="fas fa-chart-bar"></i> Prometheus Setup</a></li>
+            <li><a href="services-details.html?service=grafana"><i class="fas fa-th-large"></i> Grafana Design</a></li>
+            <li><a href="services-details.html?service=logging"><i class="fas fa-stream"></i> Logging Pipelines</a></li>
+            <li><a href="services-details.html?service=slo"><i class="fas fa-shield-alt"></i> SLI/SLO Consulting</a></li>
+            <li><a href="services-details.html?service=kubernetes"><i class="fab fa-docker"></i> Kubernetes Monitoring</a></li>
+          </ul>
+        </li>
         <li><a href="portfolio.html">Portfolio</a></li>
         <li><a href="pricing.html">Pricing</a></li>
         <li><a href="contact.html" class="active">Contact</a></li>
@@ -53,26 +63,26 @@
     <div class="container">
       <span class="badge" style="margin-bottom: 1rem; border-color: rgba(255,255,255,0.3); color: #fff; background: rgba(255,255,255,0.1);">Get In Touch</span>
       <h1 style="color: #fff;">Let's Talk <span class="text-gradient">Infrastructure</span></h1>
-      <p style="max-width: 600px; margin: 0 auto; color: rgba(255,255,255,0.9);">Ready to eliminate blind spots? Reach out to schedule a consultation with our senior observability engineers.</p>
+      <p style="max-width: 600px; margin: 0 auto; color: rgba(255,255,255,0.9);">Ready to eliminate blind spots? Reach out to schedule a free discovery call and let me analyze your infrastructure challenges directly.</p>
     </div>
   </section>
 
   <!-- Section 2: Contact Info -->
-  <section class="reveal container" style="padding-top: 4rem;">
+  <section class="reveal container" style="padding: 6rem 1.5rem;">
     <div class="grid-4">
       <div class="card text-center tilt-card">
         <div class="card-icon" style="margin: 0 auto 1.5rem;"><i class="fas fa-envelope"></i></div>
-        <h3 class="card-title">Email Us</h3>
+        <h3 class="card-title">Email Me</h3>
         <p class="card-desc">hello@sreconsult.example.com<br>support@sreconsult.example.com</p>
       </div>
       <div class="card text-center tilt-card">
-        <div class="card-icon" style="margin: 0 auto 1.5rem;"><i class="fas fa-phone-alt"></i></div>
-        <h3 class="card-title">Call Us</h3>
+        <div class="card-icon" style="margin: 0 auto 1.5rem;"><img src="assets/images/call_icon_transparent.svg" alt="Call Icon" style="width: 28px; height: 28px; object-fit: contain;"></div>
+        <h3 class="card-title">Call Me</h3>
         <p class="card-desc">+1 (555) 123-4567<br>Mon-Fri, 9am - 6pm EST</p>
       </div>
       <div class="card text-center tilt-card">
         <div class="card-icon" style="margin: 0 auto 1.5rem;"><i class="fas fa-map-marker-alt"></i></div>
-        <h3 class="card-title">Visit Us</h3>
+        <h3 class="card-title">Visit Me</h3>
         <p class="card-desc">100 Tech Lane, Suite 400<br>San Francisco, CA 94105</p>
       </div>
       <div class="card text-center tilt-card">
@@ -110,7 +120,7 @@
           </div>
           <div class="form-group">
             <label class="form-label">Message</label>
-            <textarea class="form-control" rows="5" required placeholder="Tell us about your infrastructure challenges..."></textarea>
+            <textarea class="form-control" rows="5" required placeholder="Tell me about your infrastructure challenges..."></textarea>
           </div>
           <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Request <i class="fas fa-paper-plane"></i></button>
         </form>
@@ -140,7 +150,7 @@
     <div class="accordion-item">
       <div class="accordion-header">Do you sign NDAs? <i class="fas fa-chevron-down accordion-icon" style="transition: transform 0.3s;"></i></div>
       <div class="accordion-content">
-        <p>Yes, we standardly sign Mutual Non-Disclosure Agreements before discussing any specifics regarding your proprietary infrastructure.</p>
+        <p>Yes, I standardly sign Mutual Non-Disclosure Agreements before discussing any specifics regarding your proprietary infrastructure.</p>
       </div>
     </div>
 
@@ -154,7 +164,7 @@
     <div class="accordion-item">
       <div class="accordion-header">Do you offer ongoing maintenance? <i class="fas fa-chevron-down accordion-icon" style="transition: transform 0.3s;"></i></div>
       <div class="accordion-content">
-        <p>Yes, we offer monthly retainer plans that include continuous tuning, regular SLO reviews, and priority troubleshooting to ensure your observability stack remains optimized as you scale.</p>
+        <p>Yes, I offer monthly retainer plans that include continuous tuning, regular SLO reviews, and priority troubleshooting to ensure your observability stack remains optimized as you scale.</p>
       </div>
     </div>
   </section>
@@ -167,7 +177,7 @@
           <a href="index.html" class="brand" style="margin-bottom: 1.5rem; display: inline-flex;">
             <i class="fas fa-chart-line"></i> SRE Consult
           </a>
-          <p>Premium SRE + DevOps + Monitoring + Observability Portfolio & Consulting. We ensure your infrastructure runs 24/7 with zero downtime.</p>
+          <p>Premium SRE + DevOps + Monitoring + Observability Portfolio & Consulting. I ensure your infrastructure runs 24/7 with zero downtime.</p>
           <div class="social-links">
             <a href="#"><i class="fab fa-facebook-f"></i></a>
             <a href="#"><i class="fab fa-instagram"></i></a>
@@ -178,11 +188,11 @@
         <div class="footer-col">
           <h4>Quick Links</h4>
           <ul class="footer-links">
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="services.html">Our Services</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="services.html">My Services</a></li>
             <li><a href="portfolio.html">Portfolio</a></li>
             <li><a href="pricing.html">Pricing Plans</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="contact.html">Contact Me</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -214,3 +224,6 @@
   <script src="assets/js/main.js"></script>
 </body>
 </html>
+
+
+

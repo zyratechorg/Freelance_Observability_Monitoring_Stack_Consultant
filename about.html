@@ -30,7 +30,17 @@
         <li><a href="index.html">Home 1</a></li>
         <li><a href="home-2.html">Home 2</a></li>
         <li><a href="about.html" class="active">About</a></li>
-        <li><a href="services.html">Services</a></li>
+        <li class="nav-dropdown">
+          <a href="services.html" class="nav-dropdown-toggle">Services <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="services.html"><i class="fas fa-layer-group"></i> All Services</a></li>
+            <li><a href="services-details.html?service=prometheus"><i class="fas fa-chart-bar"></i> Prometheus Setup</a></li>
+            <li><a href="services-details.html?service=grafana"><i class="fas fa-th-large"></i> Grafana Design</a></li>
+            <li><a href="services-details.html?service=logging"><i class="fas fa-stream"></i> Logging Pipelines</a></li>
+            <li><a href="services-details.html?service=slo"><i class="fas fa-shield-alt"></i> SLI/SLO Consulting</a></li>
+            <li><a href="services-details.html?service=kubernetes"><i class="fab fa-docker"></i> Kubernetes Monitoring</a></li>
+          </ul>
+        </li>
         <li><a href="portfolio.html">Portfolio</a></li>
         <li><a href="pricing.html">Pricing</a></li>
         <li><a href="contact.html">Contact</a></li>
@@ -54,23 +64,47 @@
     </div>
   </nav>
 
-  <!-- Section 1: Hero / Company Intro -->
+  <!-- Hero -->
   <section class="hero reveal"
-    style="min-height: 80vh; padding-top: 120px; display: flex; align-items: center; position: relative; background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1600'); background-size: cover; background-position: center; background-attachment: fixed; color: #fff;">
+    style="min-height: 75vh; padding-top: 120px; display: flex; align-items: center; position: relative; background: linear-gradient(rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0.82)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1600'); background-size: cover; background-position: center; background-attachment: fixed; color: #fff;">
     <div class="container text-center">
       <span class="badge"
-        style="margin-bottom: 1rem; border-color: rgba(255,255,255,0.3); color: #fff; background: rgba(255,255,255,0.1);">Who
-        We Are</span>
-      <h1 style="color: #fff;">Architects of <span class="text-gradient">Reliability</span></h1>
-      <p style="max-width: 800px; margin: 0 auto; font-size: 1.25rem; color: rgba(255,255,255,0.9); line-height: 1.8;">
-        We are a specialized consultancy dedicated to transforming chaotic infrastructure into transparent, highly
-        observable, and autonomous systems. We bring enterprise-grade SRE practices to growing tech companies.</p>
+        style="margin-bottom: 1rem; border-color: rgba(255,255,255,0.3); color: #fff; background: rgba(255,255,255,0.1);">Who I Am</span>
+      <h1 style="color: #fff;">Freelance <span class="text-gradient">Observability</span> Expert</h1>
+      <p style="max-width: 750px; margin: 0 auto 2rem; font-size: 1.2rem; color: rgba(255,255,255,0.9); line-height: 1.8;">
+        I'm an independent SRE consultant with 7+ years of hands-on experience building enterprise-grade observability stacks. I help engineering teams eliminate blind spots, reduce alert noise, and ship with confidence — without the cost of a full-time SRE hire.</p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="contact.html" class="btn btn-primary">Book a Free Discovery Call <i class="fas fa-arrow-right"></i></a>
+        <a href="services.html" class="btn btn-outline" style="color: #fff; border-color: rgba(255,255,255,0.5);">View My Services</a>
+      </div>
     </div>
   </section>
 
+  <!-- Expertise Numbers -->
+  <section class="reveal glass" style="background: #0f172a; color: #fff; padding: 3.5rem 0;">
+    <div class="container">
+      <div class="grid-4" style="text-align: center;">
+        <div>
+          <div style="font-size: 2.8rem; font-weight: 500; color: var(--secondary-color); font-family: var(--font-mono);">7+</div>
+          <p style="color: rgba(255,255,255,0.7); margin: 0;">Years of SRE Experience</p>
+        </div>
+        <div>
+          <div style="font-size: 2.8rem; font-weight: 500; color: var(--accent-color); font-family: var(--font-mono);">50+</div>
+          <p style="color: rgba(255,255,255,0.7); margin: 0;">Observability Stacks Delivered</p>
+        </div>
+        <div>
+          <div style="font-size: 2.8rem; font-weight: 500; color: var(--secondary-color); font-family: var(--font-mono);">99%</div>
+          <p style="color: rgba(255,255,255,0.7); margin: 0;">Client Retention Rate</p>
+        </div>
+        <div>
+          <div style="font-size: 2.8rem; font-weight: 500; color: var(--accent-color); font-family: var(--font-mono);">24/7</div>
+          <p style="color: rgba(255,255,255,0.7); margin: 0;">Retainer Support Available</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-
-  <!-- Section 3: SRE Philosophy -->
+  <!-- SRE Philosophy -->
   <section class="reveal glass" style="background: #0f172a; color: #fff;">
     <div class="container">
       <div class="grid-2" style="align-items: center;">
@@ -80,16 +114,16 @@
         </div>
         <div>
           <span class="section-subtitle" style="color: var(--accent-color);">The Core Tenets</span>
-          <h2 style="color: #fff;">Our SRE Philosophy</h2>
-          <p style="color: rgba(255,255,255,0.7); margin-bottom: 2rem;">We approach operations as a software engineering
-            problem. Toil is our enemy, automation is our tool, and reliability is our product.</p>
+          <h2 style="color: #fff;">My SRE Philosophy</h2>
+          <p style="color: rgba(255,255,255,0.7); margin-bottom: 2rem;">I approach operations as a software engineering
+            problem. Toil is my enemy, automation is my tool, and reliability is my product.</p>
           <ul style="list-style: none;">
             <li style="margin-bottom: 1.5rem; display: flex; gap: 1rem;">
               <i class="fas fa-balance-scale"
                 style="color: var(--secondary-color); font-size: 1.5rem; margin-top: 5px;"></i>
               <div>
                 <h4 style="margin-bottom: 0.5rem;">Error Budgets are Sacred</h4>
-                <p style="color: rgba(255,255,255,0.6); margin: 0;">We balance feature velocity with reliability using
+                <p style="color: rgba(255,255,255,0.6); margin: 0;">I balance feature velocity with reliability using
                   strict mathematical models.</p>
               </div>
             </li>
@@ -97,7 +131,7 @@
               <i class="fas fa-cogs" style="color: var(--secondary-color); font-size: 1.5rem; margin-top: 5px;"></i>
               <div>
                 <h4 style="margin-bottom: 0.5rem;">Automate Everything</h4>
-                <p style="color: rgba(255,255,255,0.6); margin: 0;">If it needs to be done more than twice, we write a
+                <p style="color: rgba(255,255,255,0.6); margin: 0;">If it needs to be done more than twice, I write a
                   script or operator for it.</p>
               </div>
             </li>
@@ -116,47 +150,190 @@
     </div>
   </section>
 
-  <!-- Section 4: Infrastructure Journey Timeline -->
-  <section class="reveal container text-center" style="margin-top: 8rem;">
-    <div class="section-header">
-      <span class="section-subtitle">Our History</span>
-      <h2>Evolution of our Stack</h2>
+  <!-- Working Approach -->
+  <section class="reveal container" style="margin: 6rem auto;">
+    <div class="section-header text-center">
+      <span class="section-subtitle">How I Work</span>
+      <h2>My Working Approach</h2>
+      <p>Every engagement follows a structured, transparent methodology designed to deliver measurable results with minimal disruption to your running systems.</p>
     </div>
-    <div style="position: relative; max-width: 800px; margin: 0 auto; text-align: left;">
-      <div style="position: absolute; left: 20px; top: 0; bottom: 0; width: 2px; background: var(--secondary-color);">
-      </div>
-
-      <div style="position: relative; margin-bottom: 3rem; padding-left: 50px;">
-        <div
-          style="position: absolute; left: 11px; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--secondary-color); border: 4px solid var(--bg-color);">
+    <div class="grid-2" style="gap: 2rem; margin-top: 1rem;">
+      <div class="card" style="padding: 2rem; border-left: 4px solid var(--secondary-color);">
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+          <div class="card-icon" style="margin: 0; width: 50px; height: 50px; font-size: 1.4rem;"><i class="fas fa-search"></i></div>
+          <h3 style="margin: 0; font-size: 1.15rem;">Discovery Before Action</h3>
         </div>
+        <p style="color: var(--text-light); margin: 0;">Before configuring anything, I audit your existing stack — reviewing scrape configs, dashboards, alert rules, and on-call runbooks. I surface gaps and prioritise them by business impact.</p>
+      </div>
+      <div class="card" style="padding: 2rem; border-left: 4px solid var(--accent-color);">
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+          <div class="card-icon" style="margin: 0; width: 50px; height: 50px; font-size: 1.4rem; background: rgba(16,185,129,0.1); color: var(--accent-color);"><i class="fas fa-file-alt"></i></div>
+          <h3 style="margin: 0; font-size: 1.15rem;">Infrastructure as Code First</h3>
+        </div>
+        <p style="color: var(--text-light); margin: 0;">All observability configuration is version-controlled — Helm charts, Terraform modules, Jsonnet dashboards. Nothing is deployed manually; everything is reviewable, reproducible, and rollback-safe.</p>
+      </div>
+      <div class="card" style="padding: 2rem; border-left: 4px solid var(--secondary-color);">
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+          <div class="card-icon" style="margin: 0; width: 50px; height: 50px; font-size: 1.4rem;"><i class="fas fa-layer-group"></i></div>
+          <h3 style="margin: 0; font-size: 1.15rem;">Staged Rollout</h3>
+        </div>
+        <p style="color: var(--text-light); margin: 0;">Changes flow from dev → staging → production with clear validation gates at each stage. I never push observability changes directly to production without testing alert routing and dashboard correctness first.</p>
+      </div>
+      <div class="card" style="padding: 2rem; border-left: 4px solid var(--accent-color);">
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+          <div class="card-icon" style="margin: 0; width: 50px; height: 50px; font-size: 1.4rem; background: rgba(16,185,129,0.1); color: var(--accent-color);"><i class="fas fa-graduation-cap"></i></div>
+          <h3 style="margin: 0; font-size: 1.15rem;">Knowledge Transfer</h3>
+        </div>
+        <p style="color: var(--text-light); margin: 0;">I document everything and deliver hands-on training sessions. When the engagement ends, your engineers own the stack confidently — they don't need to call me for every PromQL query or dashboard tweak.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools Used -->
+  <section class="reveal glass" style="padding: 5rem 0;">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-subtitle">My Toolkit</span>
+        <h2>Tools &amp; Technologies I Use</h2>
+        <p>I work exclusively with battle-tested, open-source and cloud-native tools — no proprietary lock-in, no hidden vendor costs.</p>
+      </div>
+      <div class="grid-2" style="gap: 2rem;">
+        <!-- Metrics -->
+        <div class="card tilt-card" style="padding: 2.5rem; display: flex; flex-direction: column; align-items: center; text-align: center;">
+          <h4 style="color: var(--secondary-color); margin-bottom: 1.5rem; font-size: 0.9rem; letter-spacing: 1.5px; text-transform: uppercase;"><i class="fas fa-chart-line" style="margin-right: 8px;"></i> Metrics &amp; Monitoring</h4>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
+            <span class="tool-pill"><i class="fas fa-chart-bar"></i> Prometheus</span>
+            <span class="tool-pill"><i class="fas fa-server"></i> Thanos</span>
+            <span class="tool-pill"><i class="fas fa-database"></i> Cortex</span>
+            <span class="tool-pill"><i class="fas fa-th-large"></i> Grafana</span>
+            <span class="tool-pill"><i class="fas fa-bell"></i> Alertmanager</span>
+            <span class="tool-pill"><i class="fas fa-eye"></i> VictoriaMetrics</span>
+          </div>
+        </div>
+        <!-- Logging -->
+        <div class="card tilt-card" style="padding: 2.5rem; display: flex; flex-direction: column; align-items: center; text-align: center;">
+          <h4 style="color: var(--accent-color); margin-bottom: 1.5rem; font-size: 0.9rem; letter-spacing: 1.5px; text-transform: uppercase;"><i class="fas fa-search" style="margin-right: 8px;"></i> Logging &amp; Search</h4>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
+            <span class="tool-pill"><i class="fas fa-search"></i> Elasticsearch</span>
+            <span class="tool-pill"><i class="fas fa-filter"></i> Logstash</span>
+            <span class="tool-pill"><i class="fas fa-chart-pie"></i> Kibana</span>
+            <span class="tool-pill"><i class="fas fa-stream"></i> Grafana Loki</span>
+            <span class="tool-pill"><i class="fas fa-paper-plane"></i> Fluentd / Fluent Bit</span>
+            <span class="tool-pill"><i class="fas fa-file-alt"></i> Vector</span>
+          </div>
+        </div>
+        <!-- Tracing -->
+        <div class="card tilt-card" style="padding: 2.5rem; display: flex; flex-direction: column; align-items: center; text-align: center;">
+          <h4 style="color: var(--secondary-color); margin-bottom: 1.5rem; font-size: 0.9rem; letter-spacing: 1.5px; text-transform: uppercase;"><i class="fas fa-project-diagram" style="margin-right: 8px;"></i> Distributed Tracing</h4>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
+            <span class="tool-pill"><i class="fas fa-code-branch"></i> OpenTelemetry</span>
+            <span class="tool-pill"><i class="fas fa-project-diagram"></i> Jaeger</span>
+            <span class="tool-pill"><i class="fas fa-wave-square"></i> Grafana Tempo</span>
+            <span class="tool-pill"><i class="fas fa-random"></i> Zipkin</span>
+          </div>
+        </div>
+        <!-- Infrastructure -->
+        <div class="card tilt-card" style="padding: 2.5rem; display: flex; flex-direction: column; align-items: center; text-align: center;">
+          <h4 style="color: var(--accent-color); margin-bottom: 1.5rem; font-size: 0.9rem; letter-spacing: 1.5px; text-transform: uppercase;"><i class="fas fa-server" style="margin-right: 8px;"></i> Infrastructure &amp; Orchestration</h4>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
+            <span class="tool-pill"><i class="fab fa-docker"></i> Docker</span>
+            <span class="tool-pill"><i class="fas fa-dharmachakra"></i> Kubernetes</span>
+            <span class="tool-pill"><i class="fas fa-cubes"></i> Helm</span>
+            <span class="tool-pill"><i class="fas fa-cloud"></i> Terraform</span>
+            <span class="tool-pill"><i class="fab fa-aws"></i> AWS</span>
+            <span class="tool-pill"><i class="fab fa-google"></i> GCP</span>
+            <span class="tool-pill"><i class="fab fa-microsoft"></i> Azure</span>
+            <span class="tool-pill"><i class="fas fa-network-wired"></i> Istio / Linkerd</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Business Benefits -->
+  <section class="reveal container" style="margin: 6rem auto;">
+    <div class="section-header text-center">
+      <span class="section-subtitle">Why Work With Me</span>
+      <h2>How Your Business Benefits</h2>
+      <p>Investing in proper observability isn't a cost — it's insurance against outages, a multiplier on developer productivity, and a direct path to higher reliability.</p>
+    </div>
+    <div class="grid-2" style="gap: 2rem; margin-top: 1rem;">
+      <div class="card tilt-card" style="padding: 2rem; display: flex; gap: 1.5rem; align-items: flex-start;">
+        <div class="card-icon" style="margin: 0; flex-shrink: 0;"><i class="fas fa-clock"></i></div>
+        <div>
+          <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Faster Incident Response</h3>
+          <p style="color: var(--text-light); margin: 0;">Structured dashboards and actionable alerts reduce Mean Time to Detect (MTTD) from hours to minutes — so outages get resolved before customers notice.</p>
+        </div>
+      </div>
+      <div class="card tilt-card" style="padding: 2rem; display: flex; gap: 1.5rem; align-items: flex-start;">
+        <div class="card-icon" style="margin: 0; flex-shrink: 0;"><i class="fas fa-moon"></i></div>
+        <div>
+          <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">No More 3 AM Pages</h3>
+          <p style="color: var(--text-light); margin: 0;">Burn-rate alerting and intelligent noise suppression ensure your on-call engineers only get paged when error budgets are genuinely at risk — not for every blip.</p>
+        </div>
+      </div>
+      <div class="card tilt-card" style="padding: 2rem; display: flex; gap: 1.5rem; align-items: flex-start;">
+        <div class="card-icon" style="margin: 0; flex-shrink: 0;"><i class="fas fa-rocket"></i></div>
+        <div>
+          <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Ship Faster with Confidence</h3>
+          <p style="color: var(--text-light); margin: 0;">Clear error budgets and SLO tracking give your product and engineering teams data to decide when to slow down — and when it's safe to move fast.</p>
+        </div>
+      </div>
+      <div class="card tilt-card" style="padding: 2rem; display: flex; gap: 1.5rem; align-items: flex-start;">
+        <div class="card-icon" style="margin: 0; flex-shrink: 0;"><i class="fas fa-piggy-bank"></i></div>
+        <div>
+          <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Reduce Observability Costs</h3>
+          <p style="color: var(--text-light); margin: 0;">Over-retention, high cardinality metrics, and misconfigured scrapers silently inflate your bills. I right-size everything to deliver visibility at a fraction of typical APM vendor costs.</p>
+        </div>
+      </div>
+      <div class="card tilt-card" style="padding: 2rem; display: flex; gap: 1.5rem; align-items: flex-start;">
+        <div class="card-icon" style="margin: 0; flex-shrink: 0;"><i class="fas fa-user-shield"></i></div>
+        <div>
+          <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">No Vendor Lock-In</h3>
+          <p style="color: var(--text-light); margin: 0;">I build everything on open standards — OpenTelemetry, Prometheus, Grafana. You own your data, your configs, and your stack. Switching cloud providers never means rebuilding from scratch.</p>
+        </div>
+      </div>
+      <div class="card tilt-card" style="padding: 2rem; display: flex; gap: 1.5rem; align-items: flex-start;">
+        <div class="card-icon" style="margin: 0; flex-shrink: 0;"><i class="fas fa-chalkboard-teacher"></i></div>
+        <div>
+          <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Empowered Engineering Team</h3>
+          <p style="color: var(--text-light); margin: 0;">Every engagement ends with your engineers trained, documented, and confident. They can extend the stack independently — no dependency on me once the work is done.</p>
+        </div>
+      </div>
+    </div>
+    <div class="text-center" style="margin-top: 3rem;">
+      <a href="contact.html" class="btn btn-primary">Start with a Free 30-min Discovery Call <i class="fas fa-calendar-alt"></i></a>
+    </div>
+  </section>
+
+  <!-- Journey Timeline -->
+  <section class="reveal container text-center" style="margin-top: 2rem;">
+    <div class="section-header">
+      <span class="section-subtitle">My History</span>
+      <h2>Evolution of my Stack</h2>
+    </div>
+    <div class="timeline-container">
+      <div class="timeline-line"></div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
         <h4 style="color: var(--secondary-color); margin-bottom: 0.5rem;">2018</h4>
         <h3>The Monolith Era</h3>
         <p>Started by optimizing legacy Nagios setups and simple ELK stacks for monolithic architectures.</p>
       </div>
-
-      <div style="position: relative; margin-bottom: 3rem; padding-left: 50px;">
-        <div
-          style="position: absolute; left: 11px; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--secondary-color); border: 4px solid var(--bg-color);">
-        </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
         <h4 style="color: var(--secondary-color); margin-bottom: 0.5rem;">2021</h4>
         <h3>Cloud Native Transition</h3>
         <p>Embraced Kubernetes and Prometheus, building massive scalable metrics pipelines for microservices.</p>
       </div>
-
-      <div style="position: relative; margin-bottom: 3rem; padding-left: 50px;">
-        <div
-          style="position: absolute; left: 11px; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--secondary-color); border: 4px solid var(--bg-color);">
-        </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
         <h4 style="color: var(--secondary-color); margin-bottom: 0.5rem;">2024</h4>
         <h3>OpenTelemetry Adoption</h3>
         <p>Transitioned fully to vendor-neutral OpenTelemetry standards for unified metrics, logs, and traces.</p>
       </div>
-
-      <div style="position: relative; padding-left: 50px;">
-        <div
-          style="position: absolute; left: 11px; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-color); border: 4px solid var(--bg-color); box-shadow: 0 0 10px var(--accent-color);">
-        </div>
+      <div class="timeline-item">
+        <div class="timeline-dot active-dot"></div>
         <h4 style="color: var(--accent-color); margin-bottom: 0.5rem;">2026</h4>
         <h3>AI-Driven Observability</h3>
         <p>Integrating machine learning models for predictive autoscaling and automated incident response.</p>
@@ -164,54 +341,62 @@
     </div>
   </section>
 
-  <!-- Section 5: Team Cards (4 cards) -->
+  <!-- Skills Profile -->
   <section class="reveal glass" style="margin-bottom: 0;">
     <div class="container">
       <div class="section-header text-center">
-        <span class="section-subtitle">Leadership</span>
-        <h2>Meet The Experts</h2>
-        <p>Senior SREs and Infrastructure Architects</p>
+        <span class="section-subtitle">About Me</span>
+        <h2>The Person Behind the Stack</h2>
+        <p>Independent SRE &amp; Observability Consultant — working directly with your engineers</p>
       </div>
-      <div class="grid-4">
-        <!-- Team Card 1 -->
-        <div class="card text-center tilt-card team-card">
+      <div style="display: flex; flex-wrap: wrap; gap: 3rem; align-items: flex-start; justify-content: center; max-width: 960px; margin: 0 auto;">
+        <div class="card text-center tilt-card" style="max-width: 280px; flex-shrink: 0; padding: 0;">
           <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=400"
-            alt="Alex Mercer" class="team-member-img">
+            alt="Freelance SRE Consultant" class="expertise-member-img" style="width: 100%; display: block; object-fit: cover; border-bottom: 1px solid var(--border-color);">
           <div style="padding: 1.5rem;">
-            <h3 style="margin-bottom: 0.5rem;">Alex Mercer</h3>
-            <p style="color: var(--secondary-color); font-weight: 600;">Lead SRE Consultant</p>
+            <h3 style="margin-bottom: 0.25rem;">Senior SRE Consultant</h3>
+            <p style="color: var(--secondary-color); font-weight: 500; margin-bottom: 0.75rem;">Freelance Observability Expert</p>
+            <p style="font-size: 0.9rem; color: var(--text-light);">7+ years · 50+ stacks delivered</p>
           </div>
         </div>
-        <!-- Team Card 2 -->
-        <div class="card text-center tilt-card team-card">
-          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400"
-            alt="Sarah Chen" class="team-member-img">
-          <div style="padding: 1.5rem;">
-            <h3 style="margin-bottom: 0.5rem;">Sarah Chen</h3>
-            <p style="color: var(--secondary-color); font-weight: 600;">Observability Architect</p>
-          </div>
-        </div>
-        <!-- Team Card 3 -->
-        <div class="card text-center tilt-card team-card">
-          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=400"
-            alt="David Kumar" class="team-member-img">
-          <div style="padding: 1.5rem;">
-            <h3 style="margin-bottom: 0.5rem;">David Kumar</h3>
-            <p style="color: var(--secondary-color); font-weight: 600;">Sr. DevOps Engineer</p>
-          </div>
-        </div>
-        <!-- Team Card 4 -->
-        <div class="card text-center tilt-card team-card">
-          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=400"
-            alt="Elena Rossi" class="team-member-img">
-          <div style="padding: 1.5rem;">
-            <h3 style="margin-bottom: 0.5rem;">Elena Rossi</h3>
-            <p style="color: var(--secondary-color); font-weight: 600;">Grafana UX Specialist</p>
+        <div style="flex: 1; min-width: 280px;">
+          <h3 style="margin-bottom: 1.5rem;">Core Skills &amp; Certifications</h3>
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+            <div class="card" style="padding: 1rem 1.25rem; display: flex; align-items: center; gap: 0.75rem;">
+              <i class="fas fa-chart-bar" style="color: var(--secondary-color); font-size: 1.4rem;"></i>
+              <div><strong style="font-size: 0.95rem;">Prometheus &amp; Thanos</strong><p style="font-size: 0.8rem; margin: 0;">Metrics at scale</p></div>
+            </div>
+            <div class="card" style="padding: 1rem 1.25rem; display: flex; align-items: center; gap: 0.75rem;">
+              <i class="fas fa-th-large" style="color: var(--secondary-color); font-size: 1.4rem;"></i>
+              <div><strong style="font-size: 0.95rem;">Grafana &amp; Kibana</strong><p style="font-size: 0.8rem; margin: 0;">Dashboard design</p></div>
+            </div>
+            <div class="card" style="padding: 1rem 1.25rem; display: flex; align-items: center; gap: 0.75rem;">
+              <i class="fas fa-code-branch" style="color: var(--accent-color); font-size: 1.4rem;"></i>
+              <div><strong style="font-size: 0.95rem;">OpenTelemetry</strong><p style="font-size: 0.8rem; margin: 0;">Distributed tracing</p></div>
+            </div>
+            <div class="card" style="padding: 1rem 1.25rem; display: flex; align-items: center; gap: 0.75rem;">
+              <i class="fab fa-docker" style="color: var(--accent-color); font-size: 1.4rem;"></i>
+              <div><strong style="font-size: 0.95rem;">Kubernetes</strong><p style="font-size: 0.8rem; margin: 0;">Container observability</p></div>
+            </div>
+            <div class="card" style="padding: 1rem 1.25rem; display: flex; align-items: center; gap: 0.75rem;">
+              <i class="fas fa-shield-alt" style="color: var(--secondary-color); font-size: 1.4rem;"></i>
+              <div><strong style="font-size: 0.95rem;">SLI / SLO Design</strong><p style="font-size: 0.8rem; margin: 0;">Reliability engineering</p></div>
+            </div>
+            <div class="card" style="padding: 1rem 1.25rem; display: flex; align-items: center; gap: 0.75rem;">
+              <i class="fas fa-cloud" style="color: var(--secondary-color); font-size: 1.4rem;"></i>
+              <div><strong style="font-size: 0.95rem;">AWS / GCP / Azure</strong><p style="font-size: 0.8rem; margin: 0;">Multi-cloud monitoring</p></div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Footer -->
+
+
+
+
 
   <!-- Footer -->
   <footer>
@@ -221,7 +406,7 @@
           <a href="index.html" class="brand" style="margin-bottom: 1.5rem; display: inline-flex;">
             <i class="fas fa-chart-line"></i> SRE Consult
           </a>
-          <p>Premium SRE + DevOps + Monitoring + Observability Portfolio & Consulting. We ensure your infrastructure
+          <p>Premium SRE + DevOps + Monitoring + Observability Portfolio & Consulting. I ensure your infrastructure
             runs 24/7 with zero downtime.</p>
           <div class="social-links">
             <a href="#"><i class="fab fa-facebook-f"></i></a>
@@ -233,11 +418,11 @@
         <div class="footer-col">
           <h4>Quick Links</h4>
           <ul class="footer-links">
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="services.html">Our Services</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="services.html">My Services</a></li>
             <li><a href="portfolio.html">Portfolio</a></li>
             <li><a href="pricing.html">Pricing Plans</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="contact.html">Contact Me</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -271,3 +456,6 @@
 </body>
 
 </html>
+
+
+

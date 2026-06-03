@@ -22,7 +22,7 @@
     }
     .error-code {
       font-size: clamp(6rem, 15vw, 12rem);
-      font-weight: 800;
+      font-weight: 500;
       line-height: 1;
       margin-bottom: 0;
       color: transparent;
@@ -79,7 +79,17 @@
         <li><a href="index.html">Home 1</a></li>
         <li><a href="home-2.html">Home 2</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="services.html">Services</a></li>
+        <li class="nav-dropdown">
+          <a href="services.html" class="nav-dropdown-toggle">Services <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="services.html"><i class="fas fa-layer-group"></i> All Services</a></li>
+            <li><a href="services-details.html?service=prometheus"><i class="fas fa-chart-bar"></i> Prometheus Setup</a></li>
+            <li><a href="services-details.html?service=grafana"><i class="fas fa-th-large"></i> Grafana Design</a></li>
+            <li><a href="services-details.html?service=logging"><i class="fas fa-stream"></i> Logging Pipelines</a></li>
+            <li><a href="services-details.html?service=slo"><i class="fas fa-shield-alt"></i> SLI/SLO Consulting</a></li>
+            <li><a href="services-details.html?service=kubernetes"><i class="fab fa-docker"></i> Kubernetes Monitoring</a></li>
+          </ul>
+        </li>
         <li><a href="portfolio.html">Portfolio</a></li>
         <li><a href="pricing.html">Pricing</a></li>
         <li><a href="contact.html">Contact</a></li>
@@ -106,7 +116,7 @@
     <div class="error-code">404</div>
     <h2 style="font-size: 2.5rem; margin-top: 1rem; margin-bottom: 1rem;">Service Unavailable</h2>
     <p style="font-size: 1.2rem; color: var(--text-light); max-width: 600px; margin: 0 auto 2rem;">
-      <i class="fas fa-exclamation-triangle" style="color: #ef4444;"></i> Alert: The page you requested has dropped off the radar. It seems our routing table didn't have an entry for this URL.
+      <i class="fas fa-exclamation-triangle" style="color: #ef4444;"></i> Alert: The page you requested has dropped off the radar. It seems my routing table didn't have an entry for this URL.
     </p>
     
     <div style="background: var(--card-bg); padding: 1.5rem; border-radius: var(--radius-md); border: 1px dashed var(--border-color); font-family: var(--font-mono); text-align: left; margin-bottom: 2rem; max-width: 500px; width: 100%;">
@@ -126,7 +136,7 @@
           <a href="index.html" class="brand" style="margin-bottom: 1.5rem; display: inline-flex;">
             <i class="fas fa-chart-line"></i> SRE Consult
           </a>
-          <p>Premium SRE + DevOps + Monitoring + Observability Portfolio & Consulting. We ensure your infrastructure runs 24/7 with zero downtime.</p>
+          <p>Premium SRE + DevOps + Monitoring + Observability Portfolio & Consulting. I ensure your infrastructure runs 24/7 with zero downtime.</p>
           <div class="social-links">
             <a href="#"><i class="fab fa-facebook-f"></i></a>
             <a href="#"><i class="fab fa-instagram"></i></a>
@@ -137,11 +147,11 @@
         <div class="footer-col">
           <h4>Quick Links</h4>
           <ul class="footer-links">
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="services.html">Our Services</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="services.html">My Services</a></li>
             <li><a href="portfolio.html">Portfolio</a></li>
             <li><a href="pricing.html">Pricing Plans</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="contact.html">Contact Me</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -173,3 +183,7 @@
   <script src="assets/js/main.js"></script>
 </body>
 </html>
+
+
+
+

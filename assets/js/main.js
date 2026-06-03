@@ -104,10 +104,24 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Close menu when clicking a link
+    // Close menu when clicking a link (unless it's a dropdown toggle)
     const mobileLinks = navLinks.querySelectorAll('a');
     mobileLinks.forEach(link => {
-      link.addEventListener('click', () => {
+      link.addEventListener('click', (e) => {
+        if (link.classList.contains('nav-dropdown-toggle') && window.innerWidth <= 1024) {
+          e.preventDefault();
+          const dropdownMenu = link.nextElementSibling;
+          if (dropdownMenu && dropdownMenu.classList.contains('nav-dropdown-menu')) {
+            dropdownMenu.classList.toggle('mobile-open');
+            const icon = link.querySelector('i');
+            if (icon) {
+              icon.style.transform = dropdownMenu.classList.contains('mobile-open') ? 'rotate(180deg)' : 'rotate(0deg)';
+              icon.style.transition = 'transform 0.3s ease';
+            }
+          }
+          return; // Do not close the mobile menu
+        }
+
         navLinks.classList.remove('active');
         hamburger.classList.remove('active');
         const icon = hamburger.querySelector('i');

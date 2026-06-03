@@ -25,7 +25,17 @@
         <li><a href="index.html">Home 1</a></li>
         <li><a href="home-2.html">Home 2</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="services.html" class="active">Services</a></li>
+        <li class="nav-dropdown">
+          <a href="services.html" class="nav-dropdown-toggle active">Services <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="services.html"><i class="fas fa-layer-group"></i> All Services</a></li>
+            <li><a href="services-details.html?service=prometheus"><i class="fas fa-chart-bar"></i> Prometheus Setup</a></li>
+            <li><a href="services-details.html?service=grafana"><i class="fas fa-th-large"></i> Grafana Design</a></li>
+            <li><a href="services-details.html?service=logging"><i class="fas fa-stream"></i> Logging Pipelines</a></li>
+            <li><a href="services-details.html?service=slo"><i class="fas fa-shield-alt"></i> SLI/SLO Consulting</a></li>
+            <li><a href="services-details.html?service=kubernetes"><i class="fab fa-docker"></i> Kubernetes Monitoring</a></li>
+          </ul>
+        </li>
         <li><a href="portfolio.html">Portfolio</a></li>
         <li><a href="pricing.html">Pricing</a></li>
         <li><a href="contact.html">Contact</a></li>
@@ -53,7 +63,7 @@
     <div class="container">
       <span class="badge" style="margin-bottom: 1rem;">Service Details</span>
       <h1 id="serviceTitle" style="color: #fff;">Service <span class="text-gradient">Details</span></h1>
-      <p id="serviceSubtitle" style="max-width: 600px; margin: 0 auto 2rem; color: rgba(255,255,255,0.9);">Explore our deep-dive solutions for your observability needs.</p>
+      <p id="serviceSubtitle" style="max-width: 600px; margin: 0 auto 2rem; color: rgba(255,255,255,0.9);">Explore my deep-dive solutions for your observability needs.</p>
     </div>
   </section>
 
@@ -91,37 +101,111 @@
           subtitle: 'High-performance metrics collection and storage optimized for enterprise scale.',
           category: 'Infrastructure',
           heading: 'Scalable Monitoring Architecture',
-          description: 'Our Prometheus setup focuses on high availability and long-term retention. We implement Thanos or Cortex clusters to provide a global view across all your Kubernetes environments, ensuring zero data loss and sub-second query performance. We specialize in optimizing scraping intervals and storage schemas to keep costs low without sacrificing visibility.',
-          image: 'assets/images/Monitoring Stack.png'
+          description: 'My Prometheus setup focuses on high availability and long-term retention. I implement Thanos or Cortex clusters to provide a global view across all your Kubernetes environments, ensuring zero data loss and sub-second query performance. I specialize in optimizing scraping intervals and storage schemas to keep costs low without sacrificing visibility.',
+          image: 'assets/images/Monitoring Stack.png',
+          benefits: ['Sub-second query performance', 'Multi-cluster global view', 'Long-term data retention'],
+          features: [
+            { icon: 'fa-server', title: 'Thanos/Cortex Integration', desc: 'Seamlessly scale out your Prometheus for highly available, long-term storage.' },
+            { icon: 'fa-compress-arrows-alt', title: 'Metric Downsampling', desc: 'Reduce storage costs by intelligently downsampling historical metrics.' },
+            { icon: 'fa-route', title: 'Alert Routing', desc: 'Advanced Alertmanager setup to deduplicate, group, and route notifications.' },
+            { icon: 'fa-chart-pie', title: 'Cardinality Control', desc: 'Identify and drop high-cardinality metrics before they bloat your storage.' }
+          ],
+          workflow: [
+            { icon: 'fa-stethoscope', title: 'Scrape Audit', desc: 'Analyze existing metrics volume and identify high cardinality offenders.' },
+            { icon: 'fa-network-wired', title: 'Architecture Design', desc: 'Plan HA Prometheus pairs and object storage backend (Thanos/Cortex).' },
+            { icon: 'fa-cubes', title: 'Deployment', desc: 'Roll out the stack using GitOps and Helm charts across your clusters.' },
+            { icon: 'fa-tachometer-alt', title: 'Tuning', desc: 'Optimize resource limits, scrape intervals, and retention policies.' }
+          ]
         },
         grafana: {
           title: 'Grafana <span class="text-gradient">Dashboard Design</span>',
           subtitle: 'Transforming complex multi-dimensional metrics into intuitive, actionable UI panels.',
           category: 'Visualization',
           heading: 'Intelligence Through Design',
-          description: 'A poorly designed dashboard is just as bad as having no monitoring at all. We apply UX/UI principles to infrastructure data, using standardized methods like RED and USE to structure dashboards that guide the eye directly to anomalies. This reduces incident resolution time (MTTR) by allowing engineers to identify root causes in seconds.',
-          image: 'assets/images/Grafana Design.png'
+          description: 'A poorly designed dashboard is just as bad as having no monitoring at all. I apply UX/UI principles to infrastructure data, using standardized methods like RED and USE to structure dashboards that guide the eye directly to anomalies. This reduces incident resolution time (MTTR) by allowing engineers to identify root causes in seconds.',
+          image: 'assets/images/Grafana Design.png',
+          benefits: ['Faster Incident Resolution (MTTR)', 'Intuitive drill-down UX', 'Standardized visual language'],
+          features: [
+            { icon: 'fa-sitemap', title: 'Dynamic Variables', desc: 'Drill down from Global -> Region -> Cluster -> Namespace -> Pod instantly.' },
+            { icon: 'fa-palette', title: 'Custom Styling', desc: 'Brand-aligned color palettes, transparent panels, and clean data visualization.' },
+            { icon: 'fa-bell', title: 'Alert Integration', desc: 'Visual alert states directly on panels linking charts to PagerDuty.' },
+            { icon: 'fa-code', title: 'Dashboards as Code', desc: 'All dashboards provided as JSON/Jsonnet for GitOps and automated provisioning.' }
+          ],
+          workflow: [
+            { icon: 'fa-magnifying-glass-chart', title: 'Metrics Audit', desc: 'In-depth review of existing PromQL queries and data structures.' },
+            { icon: 'fa-object-group', title: 'Wireframing', desc: 'Designing the logical layout and flow of the dashboard hierarchy.' },
+            { icon: 'fa-terminal', title: 'Development', desc: 'Building panels, optimizing queries, and applying custom themes.' },
+            { icon: 'fa-vial-circle-check', title: 'Testing', desc: 'Rigorous load testing to ensure dashboards render instantly at scale.' }
+          ]
         },
         logging: {
           title: 'Logging <span class="text-gradient">Pipelines</span>',
           subtitle: 'Centralized log management capable of handling terabytes of events daily.',
           category: 'Data Engineering',
           heading: 'Unified Log Aggregation',
-          description: 'Stop searching through individual server logs. We build scalable ELK/EFK or Loki pipelines that aggregate logs from every container and microservice. This allows for rapid pattern recognition, security auditing, and forensic analysis during post-mortem investigations. We ensure your logs are parsed and indexed efficiently for lightning-fast queries.',
-          image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200'
+          description: 'Stop searching through individual server logs. I build scalable ELK/EFK or Loki pipelines that aggregate logs from every container and microservice. This allows for rapid pattern recognition, security auditing, and forensic analysis during post-mortem investigations. I ensure your logs are parsed and indexed efficiently for lightning-fast queries.',
+          image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200',
+          benefits: ['Sub-second log search', 'Reduced log storage costs', 'Correlated traces & logs'],
+          features: [
+            { icon: 'fa-filter', title: 'Log Parsing', desc: 'Extract JSON fields and normalize data structures for faster indexing.' },
+            { icon: 'fa-box-open', title: 'Log Archival', desc: 'Automatically ship cold logs to S3/GCS to drastically reduce EBS costs.' },
+            { icon: 'fa-shield-alt', title: 'Data Masking', desc: 'Strip PII, passwords, and sensitive tokens before logs are ingested.' },
+            { icon: 'fa-link', title: 'Trace Correlation', desc: 'Inject trace IDs into logs so you can jump from logs directly to traces.' }
+          ],
+          workflow: [
+            { icon: 'fa-search', title: 'Data Mapping', desc: 'Identify all log sources, formats, and required retention periods.' },
+            { icon: 'fa-project-diagram', title: 'Pipeline Design', desc: 'Architect Fluentd/Fluent Bit/Vector topologies for reliable delivery.' },
+            { icon: 'fa-server', title: 'Backend Setup', desc: 'Deploy Elasticsearch or Grafana Loki clusters optimized for ingestion.' },
+            { icon: 'fa-chart-bar', title: 'Visualization', desc: 'Create Kibana or Grafana dashboards for log volume and error rate analysis.' }
+          ]
         },
         slo: {
           title: 'SLI/SLO <span class="text-gradient">Consulting</span>',
           subtitle: 'Data-driven reliability engineering to balance innovation and stability.',
           category: 'SRE Strategy',
           heading: 'Precision Reliability Metrics',
-          description: 'We help you move beyond simple "uptime" stats. By defining measurable Service Level Indicators (SLIs) that reflect actual user journeys, we establish clear objectives (SLOs) that align business and engineering. Managing error budgets allows your team to ship features faster with the confidence that your service reliability is protected.',
-          image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200'
+          description: 'I help you move beyond simple "uptime" stats. By defining measurable Service Level Indicators (SLIs) that reflect actual user journeys, I establish clear objectives (SLOs) that align business and engineering. Managing error budgets allows you to ship features faster with the confidence that your service reliability is protected.',
+          image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200',
+          benefits: ['Alignment between Dev and Ops', 'Data-driven release decisions', 'Reduction in alert fatigue'],
+          features: [
+            { icon: 'fa-bullseye', title: 'SLI Definition', desc: 'Map critical user journeys to measurable technical indicators (latency, errors).' },
+            { icon: 'fa-balance-scale', title: 'Error Budgets', desc: 'Establish clear policies for what happens when reliability drops below targets.' },
+            { icon: 'fa-bell-slash', title: 'Burn-rate Alerting', desc: 'Stop paging for spikes. Only page when the error budget is genuinely at risk.' },
+            { icon: 'fa-file-contract', title: 'SLA Mapping', desc: 'Ensure internal SLOs are strict enough to easily meet external customer SLAs.' }
+          ],
+          workflow: [
+            { icon: 'fa-users', title: 'Stakeholder Workshop', desc: 'Interview product owners to understand what reliability means to users.' },
+            { icon: 'fa-drafting-compass', title: 'SLI Modeling', desc: 'Draft mathematical definitions for success/total events.' },
+            { icon: 'fa-code', title: 'Implementation', desc: 'Write PromQL recording rules to continuously calculate SLIs.' },
+            { icon: 'fa-chart-line', title: 'Dashboarding', desc: 'Publish error budget burn-rate dashboards for engineering leadership.' }
+          ]
+        },
+        kubernetes: {
+          title: 'Kubernetes <span class="text-gradient">Monitoring</span>',
+          subtitle: 'Deep visibility into ephemeral container orchestration environments.',
+          category: 'Cloud Native',
+          heading: 'Taming K8s Complexity',
+          description: 'Kubernetes adds powerful orchestration but obscures visibility. I deploy complete kube-prometheus-stack solutions that monitor everything from the control plane (API server, etcd) down to individual pods. I implement Kube-state-metrics and cAdvisor to track resource requests/limits, preventing OOMKills and CPU throttling before they crash your apps.',
+          image: 'https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?auto=format&fit=crop&q=80&w=1200',
+          benefits: ['Eliminate blind spots', 'Prevent OOMKills & Throttling', 'Right-size cluster resources'],
+          features: [
+            { icon: 'fa-dharmachakra', title: 'Control Plane Visibility', desc: 'Monitor Etcd latency, API server queues, and scheduler performance.' },
+            { icon: 'fa-microchip', title: 'Resource Tracking', desc: 'Visualize CPU/Memory limits vs actual usage to identify wasted resources.' },
+            { icon: 'fa-network-wired', title: 'Network Metrics', desc: 'Track pod-to-pod latency, dropped packets, and ingress traffic.' },
+            { icon: 'fa-heartbeat', title: 'State Metrics', desc: 'Alert on CrashLoopBackOffs, stuck deployments, and failing cronjobs.' }
+          ],
+          workflow: [
+            { icon: 'fa-search', title: 'Cluster Audit', desc: 'Assess current Prometheus operators, resource allocations, and network plugins.' },
+            { icon: 'fa-cogs', title: 'Stack Deployment', desc: 'Install and configure Kube-Prometheus-Stack via Helm/ArgoCD.' },
+            { icon: 'fa-sliders-h', title: 'Rule Tuning', desc: 'Adjust default Kubernetes alerting rules to reduce out-of-the-box noise.' },
+            { icon: 'fa-tachometer-alt', title: 'Optimization', desc: 'Implement automated dashboards for namespace and pod level drill-downs.' }
+          ]
         }
       };
 
       const data = serviceData[service] || serviceData.grafana;
 
+      // Update Hero and Details
       document.getElementById('serviceTitle').innerHTML = data.title;
       document.getElementById('serviceSubtitle').innerText = data.subtitle;
       document.getElementById('serviceCategory').innerText = data.category;
@@ -129,6 +213,38 @@
       document.getElementById('serviceDescription').innerText = data.description;
       document.getElementById('serviceImage').src = data.image;
       document.getElementById('serviceImage').alt = data.heading;
+      
+      // Update Benefits List
+      const benefitsHtml = data.benefits.map(b => 
+        `<li style="margin-bottom: 0.75rem;"><i class="fas fa-check-circle" style="color: var(--accent-color); margin-right: 10px;"></i> ${b}</li>`
+      ).join('');
+      document.getElementById('serviceBenefits').innerHTML = benefitsHtml;
+
+      // Update Features Grid
+      const featuresHtml = data.features.map(f => `
+        <div class="card text-center">
+          <div class="card-icon" style="margin: 0 auto 1.5rem;"><i class="fas ${f.icon}"></i></div>
+          <h3 class="card-title">${f.title}</h3>
+          <p class="card-desc">${f.desc}</p>
+        </div>
+      `).join('');
+      document.getElementById('featuresGrid').innerHTML = featuresHtml;
+
+      // Update Workflow
+      const workflowHtml = `
+        <div class="workflow-line"></div>
+        ${data.workflow.map((w, index) => `
+          <div class="workflow-card">
+            <div class="workflow-icon">
+              <i class="fas ${w.icon}"></i>
+              <span class="workflow-step-number">${index + 1}</span>
+            </div>
+            <h3>${w.title}</h3>
+            <p>${w.desc}</p>
+          </div>
+        `).join('')}
+      `;
+      document.getElementById('workflowContainer').innerHTML = workflowHtml;
       
       // Update document title
       document.title = `${service.charAt(0).toUpperCase() + service.slice(1)} Details - SRE Consult`;
@@ -141,27 +257,8 @@
       <div class="section-header text-center">
         <h2>Premium Features Included</h2>
       </div>
-      <div class="grid-4">
-        <div class="card text-center">
-          <div class="card-icon" style="margin: 0 auto 1.5rem;"><i class="fas fa-sitemap"></i></div>
-          <h3 class="card-title">Dynamic Variables</h3>
-          <p class="card-desc">Drill down from Global -> Region -> Cluster -> Namespace -> Pod with interconnected variables.</p>
-        </div>
-        <div class="card text-center">
-          <div class="card-icon" style="margin: 0 auto 1.5rem;"><i class="fas fa-palette"></i></div>
-          <h3 class="card-title">Custom Styling</h3>
-          <p class="card-desc">Brand-aligned color palettes, transparent panels, and glassmorphism elements tailored to your company.</p>
-        </div>
-        <div class="card text-center">
-          <div class="card-icon" style="margin: 0 auto 1.5rem;"><i class="fas fa-bell"></i></div>
-          <h3 class="card-title">Alert Integration</h3>
-          <p class="card-desc">Visual alert states directly on panels, linking charts to actionable Slack/PagerDuty routing.</p>
-        </div>
-        <div class="card text-center">
-          <div class="card-icon" style="margin: 0 auto 1.5rem;"><i class="fas fa-code"></i></div>
-          <h3 class="card-title">Dashboards as Code</h3>
-          <p class="card-desc">All dashboards provided as JSON/Jsonnet for GitOps workflows and automated provisioning.</p>
-        </div>
+      <div class="grid-4" id="featuresGrid">
+        <!-- Rendered by JS -->
       </div>
     </div>
   </section>
@@ -169,54 +266,13 @@
   <!-- Section 4: Monitoring Workflow -->
   <section class="reveal container workflow-section">
     <div class="section-header text-center">
-      <span class="badge" style="margin-bottom: 1rem;">Our Process</span>
+      <span class="badge" style="margin-bottom: 1rem;">My Process</span>
       <h2>The Implementation <span class="text-gradient">Workflow</span></h2>
-      <p style="max-width: 600px; margin: 0 auto; color: var(--text-light);">Our systematic, battle-tested approach to building production-grade observability for enterprise environments.</p>
+      <p style="max-width: 600px; margin: 0 auto; color: var(--text-light);">My systematic, battle-tested approach to building production-grade observability for enterprise environments.</p>
     </div>
     
-    <div class="workflow-container">
-      <!-- Connecting Line (Desktop) -->
-      <div class="workflow-line"></div>
-      
-      <!-- Step 1 -->
-      <div class="workflow-card">
-        <div class="workflow-icon">
-          <i class="fas fa-magnifying-glass-chart"></i>
-          <span class="workflow-step-number">1</span>
-        </div>
-        <h3>Metrics Audit</h3>
-        <p>In-depth review of existing PromQL queries and data structures for efficiency.</p>
-      </div>
-
-      <!-- Step 2 -->
-      <div class="workflow-card">
-        <div class="workflow-icon">
-          <i class="fas fa-object-group"></i>
-          <span class="workflow-step-number">2</span>
-        </div>
-        <h3>Wireframing</h3>
-        <p>Designing the logical layout and flow of the dashboard hierarchy.</p>
-      </div>
-
-      <!-- Step 3 -->
-      <div class="workflow-card">
-        <div class="workflow-icon">
-          <i class="fas fa-terminal"></i>
-          <span class="workflow-step-number">3</span>
-        </div>
-        <h3>Development</h3>
-        <p>Building panels, optimizing queries, and applying custom themes.</p>
-      </div>
-
-      <!-- Step 4 -->
-      <div class="workflow-card">
-        <div class="workflow-icon">
-          <i class="fas fa-vial-circle-check"></i>
-          <span class="workflow-step-number">4</span>
-        </div>
-        <h3>Testing</h3>
-        <p>Rigorous load testing to ensure dashboards render instantly at scale.</p>
-      </div>
+    <div class="workflow-container" id="workflowContainer">
+      <!-- Rendered by JS -->
     </div>
   </section>
 
@@ -228,7 +284,7 @@
           <a href="index.html" class="brand" style="margin-bottom: 1.5rem; display: inline-flex;">
             <i class="fas fa-chart-line"></i> SRE Consult
           </a>
-          <p>Premium SRE + DevOps + Monitoring + Observability Portfolio & Consulting. We ensure your infrastructure runs 24/7 with zero downtime.</p>
+          <p>Premium SRE + DevOps + Monitoring + Observability Portfolio & Consulting. I ensure your infrastructure runs 24/7 with zero downtime.</p>
           <div class="social-links">
             <a href="#"><i class="fab fa-facebook-f"></i></a>
             <a href="#"><i class="fab fa-instagram"></i></a>
@@ -239,11 +295,11 @@
         <div class="footer-col">
           <h4>Quick Links</h4>
           <ul class="footer-links">
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="services.html">Our Services</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="services.html">My Services</a></li>
             <li><a href="portfolio.html">Portfolio</a></li>
             <li><a href="pricing.html">Pricing Plans</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="contact.html">Contact Me</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -275,3 +331,6 @@
   <script src="assets/js/main.js"></script>
 </body>
 </html>
+
+
+

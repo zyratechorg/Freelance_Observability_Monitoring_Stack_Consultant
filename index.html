@@ -32,7 +32,17 @@
         <li><a href="index.html" class="active">Home 1</a></li>
         <li><a href="home-2.html">Home 2</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="services.html">Services</a></li>
+        <li class="nav-dropdown">
+          <a href="services.html" class="nav-dropdown-toggle">Services <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="services.html"><i class="fas fa-layer-group"></i> All Services</a></li>
+            <li><a href="services-details.html?service=prometheus"><i class="fas fa-chart-bar"></i> Prometheus Setup</a></li>
+            <li><a href="services-details.html?service=grafana"><i class="fas fa-th-large"></i> Grafana Design</a></li>
+            <li><a href="services-details.html?service=logging"><i class="fas fa-stream"></i> Logging Pipelines</a></li>
+            <li><a href="services-details.html?service=slo"><i class="fas fa-shield-alt"></i> SLI/SLO Consulting</a></li>
+            <li><a href="services-details.html?service=kubernetes"><i class="fab fa-docker"></i> Kubernetes Monitoring</a></li>
+          </ul>
+        </li>
         <li><a href="portfolio.html">Portfolio</a></li>
         <li><a href="pricing.html">Pricing</a></li>
         <li><a href="contact.html">Contact</a></li>
@@ -60,13 +70,72 @@
     <div class="hero-bg-particles"></div>
     <div class="container hero-content">
       <div class="hero-text">
-        <span class="badge">SRE & DevOps Consulting</span>
-        <h1>Master Your <span class="text-gradient">Infrastructure</span> Observability</h1>
-        <p>End-to-end monitoring solutions, Prometheus metrics, and Grafana UI designs to eliminate alert fatigue and
-          ensure 99.99% uptime.</p>
+        <!-- Personal intro badge -->
+        <div class="hero-intro-bar">
+          <span class="hero-availability-dot"></span>
+          <span class="hero-availability-text">Available for new projects</span>
+        </div>
+
+        <h1>Hi, I'm a <span class="text-gradient">Freelance Observability</span> &amp; Monitoring Consultant</h1>
+
+        <p class="hero-personal-desc">
+          I specialize in building <strong>enterprise-grade observability stacks</strong> — from Prometheus &amp; Grafana
+          to distributed tracing and SLI/SLO frameworks — so you can ship faster with confidence and
+          sleep soundly at night.
+        </p>
+
+        <!-- Expertise pills -->
+        <div class="hero-skills">
+          <span class="hero-skill-pill"><i class="fas fa-chart-bar"></i> Prometheus &amp; Thanos</span>
+          <span class="hero-skill-pill"><i class="fas fa-th-large"></i> Grafana Dashboards</span>
+          <span class="hero-skill-pill"><i class="fas fa-code-branch"></i> Distributed Tracing</span>
+          <span class="hero-skill-pill"><i class="fas fa-shield-alt"></i> SLI / SLO Design</span>
+          <span class="hero-skill-pill"><i class="fab fa-docker"></i> Kubernetes Monitoring</span>
+        </div>
+
+        <!-- Value proposition line -->
+        <p class="hero-value-line">
+          <i class="fas fa-check-circle" style="color: #10b981; margin-right: 6px;"></i>
+          7+ years of hands-on SRE &amp; DevOps experience &nbsp;|&nbsp;
+          <i class="fas fa-check-circle" style="color: #10b981; margin-right: 6px;"></i>
+          50+ stacks delivered &nbsp;|&nbsp;
+          <i class="fas fa-check-circle" style="color: #10b981; margin-right: 6px;"></i>
+          99% client retention
+        </p>
+
         <div class="hero-btns">
-          <a href="services.html" class="btn btn-primary">Explore Services <i class="fas fa-arrow-right"></i></a>
-          <a href="contact.html" class="btn btn-outline">Book Consultation</a>
+          <a href="services.html" class="btn btn-primary">View My Services <i class="fas fa-arrow-right"></i></a>
+          <a href="contact.html" class="btn btn-outline"><i class="fas fa-calendar-alt"></i> Book a Free Call</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prometheus Metrics Showcase -->
+  <section class="reveal glass" style="background: #0f172a; color: #fff;">
+    <div class="container text-center">
+      <div class="section-header" style="color: #fff;">
+        <span class="section-subtitle" style="color: var(--accent-color);">Data At Scale</span>
+        <h2 style="color: #fff;">Prometheus Metrics Processing</h2>
+        <p style="color: rgba(255,255,255,0.7);">Handling millions of active time series with sub-second query latency.
+        </p>
+      </div>
+      <div class="grid-4" style="margin-top: 3rem;">
+        <div class="counter-box" style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1);">
+          <div class="counter-num" data-target="50">50+</div>
+          <p style="color: rgba(255,255,255,0.7);">Clusters Monitored</p>
+        </div>
+        <div class="counter-box" style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1);">
+          <div class="counter-num" data-target="10000" style="color: var(--accent-color);">10000+</div>
+          <p style="color: rgba(255,255,255,0.7);">Dashboards Created</p>
+        </div>
+        <div class="counter-box" style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1);">
+          <div class="counter-num" data-target="99">99%</div>
+          <p style="color: rgba(255,255,255,0.7);">% Alert Noise Reduction</p>
+        </div>
+        <div class="counter-box" style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1);">
+          <div class="counter-num" data-target="24" style="color: var(--accent-color);">24/7</div>
+          <p style="color: rgba(255,255,255,0.7);">Hour SRE Support</p>
         </div>
       </div>
     </div>
@@ -78,7 +147,7 @@
       <div class="section-header">
         <span class="section-subtitle">Core Expertise</span>
         <h2>Comprehensive Observability Services</h2>
-        <p>From metrics to tracing, we build the ultimate stack for your needs.</p>
+        <p>I implement end-to-end monitoring stacks tailored to your infrastructure — from raw metrics collection right through to intelligent alerting and business-aligned SLOs.</p>
       </div>
       <div class="grid-4 grid-flush">
         <!-- Card 1 -->
@@ -88,7 +157,7 @@
           </div>
           <div class="card-content">
             <h3 class="card-title">Prometheus Setup</h3>
-            <p class="card-desc">Robust metrics collection and storage optimized for high-cardinality data.</p>
+            <p class="card-desc">I deploy and tune Prometheus with Thanos or Cortex for high-availability, long-term storage and global querying across all your Kubernetes environments.</p>
             <div class="card-action">
               <a href="services-details.html" class="btn btn-outline">Learn More <i class="fas fa-angle-right"></i></a>
             </div>
@@ -101,7 +170,7 @@
           </div>
           <div class="card-content">
             <h3 class="card-title">Grafana Design</h3>
-            <p class="card-desc">Visually stunning, highly functional dashboards for real-time insights.</p>
+            <p class="card-desc">I apply UX/UI principles to infrastructure data — structuring dashboards using RED and USE methods so root causes surface in seconds, not minutes.</p>
             <div class="card-action">
               <a href="services-details.html" class="btn btn-outline">Learn More <i class="fas fa-angle-right"></i></a>
             </div>
@@ -114,7 +183,7 @@
           </div>
           <div class="card-content">
             <h3 class="card-title">Logging Pipelines</h3>
-            <p class="card-desc">Centralized ELK/EFK stack configuration for rapid log analysis and querying.</p>
+            <p class="card-desc">I build scalable ELK/EFK or Loki pipelines that aggregate logs from every container and microservice — parsed, indexed, and ready for lightning-fast forensic queries.</p>
             <div class="card-action">
               <a href="services-details.html" class="btn btn-outline">Learn More <i class="fas fa-angle-right"></i></a>
             </div>
@@ -127,13 +196,60 @@
           </div>
           <div class="card-content">
             <h3 class="card-title">SLI/SLO Consulting</h3>
-            <p class="card-desc">Define, measure, and optimize your Service Level Objectives efficiently.</p>
+            <p class="card-desc">I define measurable Service Level Indicators aligned to real user journeys, then set achievable SLOs and error budgets that let you ship features without sacrificing reliability.</p>
             <div class="card-action">
               <a href="services-details.html" class="btn btn-outline">Learn More <i class="fas fa-angle-right"></i></a>
             </div>
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Who I Work With -->
+  <section class="reveal container" style="margin: 6rem auto;">
+    <div class="section-header text-center">
+      <span class="section-subtitle">Ideal Clients</span>
+      <h2>Who I Work With</h2>
+      <p>I partner with engineering-led companies that take reliability seriously — from high-growth startups to large-scale enterprise platforms.</p>
+    </div>
+    <!-- Client Types -->
+    <div class="grid-4" style="margin-bottom: 4rem;">
+      <div class="card tilt-card text-center" style="padding: 2rem 1.5rem;">
+        <div class="card-icon" style="margin: 0 auto 1.25rem;"><i class="fas fa-rocket"></i></div>
+        <h3 class="card-title" style="font-size: 1.1rem;">High-Growth Startups</h3>
+        <p class="card-desc" style="font-size: 0.9rem;">Series A–C companies scaling fast who need production-grade observability without the overhead of a full SRE team.</p>
+      </div>
+      <div class="card tilt-card text-center" style="padding: 2rem 1.5rem;">
+        <div class="card-icon" style="margin: 0 auto 1.25rem;"><i class="fas fa-building"></i></div>
+        <h3 class="card-title" style="font-size: 1.1rem;">Scale-Up Engineering Teams</h3>
+        <p class="card-desc" style="font-size: 0.9rem;">Teams with 20–200 engineers experiencing alert noise, blind spots, or unclear incident ownership who need a structured observability foundation.</p>
+      </div>
+      <div class="card tilt-card text-center" style="padding: 2rem 1.5rem;">
+        <div class="card-icon" style="margin: 0 auto 1.25rem;"><i class="fas fa-industry"></i></div>
+        <h3 class="card-title" style="font-size: 1.1rem;">Enterprise Platform Teams</h3>
+        <p class="card-desc" style="font-size: 0.9rem;">Large organisations migrating from legacy APM tools to open-source, cloud-native observability stacks like Prometheus, Loki, and Tempo.</p>
+      </div>
+      <div class="card tilt-card text-center" style="padding: 2rem 1.5rem;">
+        <div class="card-icon" style="margin: 0 auto 1.25rem;"><i class="fas fa-hands-helping"></i></div>
+        <h3 class="card-title" style="font-size: 1.1rem;">DevOps Consultancies</h3>
+        <p class="card-desc" style="font-size: 0.9rem;">Agencies and managed service providers who need a specialist to own the observability layer for their clients on a project or retainer basis.</p>
+      </div>
+    </div>
+    <!-- Industries -->
+    <div class="section-header text-center" style="margin-bottom: 2rem;">
+      <span class="section-subtitle">Industries Served</span>
+      <h2 style="font-size: clamp(1.5rem, 3vw, 2rem);">Cross-Industry Observability Expertise</h2>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
+      <div class="industry-pill"><i class="fas fa-university"></i> FinTech &amp; Banking</div>
+      <div class="industry-pill"><i class="fas fa-shopping-cart"></i> E-Commerce &amp; Retail</div>
+      <div class="industry-pill"><i class="fas fa-cloud"></i> SaaS &amp; Cloud Platforms</div>
+      <div class="industry-pill"><i class="fas fa-heartbeat"></i> HealthTech &amp; MedTech</div>
+      <div class="industry-pill"><i class="fas fa-gamepad"></i> Gaming &amp; Media</div>
+      <div class="industry-pill"><i class="fas fa-truck"></i> Logistics &amp; Supply Chain</div>
+      <div class="industry-pill"><i class="fas fa-graduation-cap"></i> EdTech &amp; Learning Platforms</div>
+      <div class="industry-pill"><i class="fas fa-broadcast-tower"></i> Telecoms &amp; IoT</div>
     </div>
   </section>
 
@@ -151,8 +267,8 @@
       <div>
         <h3 style="margin-bottom: 1.5rem;">Precision Engineering for Maximum Uptime</h3>
         <p style="margin-bottom: 2rem; font-size: 1.1rem; line-height: 1.8; color: var(--text-light);">
-          Our SLI/SLO methodology is built on data-driven decision-making. We move beyond simple "uptime" metrics to
-          measure what truly matters to your users. By defining precise Service Level Indicators (SLIs), we establish a
+          My SLI/SLO methodology is built on data-driven decision-making. I move beyond simple "uptime" metrics to
+          measure what truly matters to your users. By defining precise Service Level Indicators (SLIs), I establish a
           clear baseline for reliability.
         </p>
         <div class="workflow-highlights">
@@ -188,35 +304,7 @@
     </div>
   </section>
 
-  <!-- Prometheus Metrics Showcase -->
-  <section class="reveal glass" style="background: #0f172a; color: #fff;">
-    <div class="container text-center">
-      <div class="section-header" style="color: #fff;">
-        <span class="section-subtitle" style="color: var(--accent-color);">Data At Scale</span>
-        <h2 style="color: #fff;">Prometheus Metrics Processing</h2>
-        <p style="color: rgba(255,255,255,0.7);">Handling millions of active time series with sub-second query latency.
-        </p>
-      </div>
-      <div class="grid-4" style="margin-top: 3rem;">
-        <div class="counter-box" style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1);">
-          <div class="counter-num" data-target="500">0+</div>
-          <p style="color: rgba(255,255,255,0.7);">Clusters Monitored</p>
-        </div>
-        <div class="counter-box" style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1);">
-          <div class="counter-num" data-target="10000" style="color: var(--accent-color);">0+</div>
-          <p style="color: rgba(255,255,255,0.7);">Dashboards Created</p>
-        </div>
-        <div class="counter-box" style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1);">
-          <div class="counter-num" data-target="99">0+</div>
-          <p style="color: rgba(255,255,255,0.7);">% Alert Noise Reduction</p>
-        </div>
-        <div class="counter-box" style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1);">
-          <div class="counter-num" data-target="24" style="color: var(--accent-color);">0+</div>
-          <p style="color: rgba(255,255,255,0.7);">7 SRE Support</p>
-        </div>
-      </div>
-    </div>
-  </section>
+
 
   <!-- Alert Fatigue Reduction Stats -->
   <section class="reveal container" style="margin: 4rem auto;">
@@ -224,7 +312,7 @@
       <div>
         <span class="section-subtitle">Smart Alerting</span>
         <h2>End Alert Fatigue For Good</h2>
-        <p>Engineers shouldn't wake up at 3 AM for non-actionable alerts. We implement intelligent anomaly detection and
+        <p>Engineers shouldn't wake up at 3 AM for non-actionable alerts. I implement intelligent anomaly detection and
           burn-rate based alerting to ensure pages only happen when error budgets are at risk.</p>
         <ul style="list-style: none; margin-top: 2rem;">
           <li style="margin-bottom: 1rem;"><i class="fas fa-check-circle"
@@ -250,7 +338,7 @@
       <div class="section-header">
         <span class="section-subtitle">Integration</span>
         <h2>Seamless Infrastructure Monitoring</h2>
-        <p>A structured approach to plugging observability into any environment.</p>
+        <p>I integrate observability natively into your environment — no disruptive re-architecture, no lock-in.</p>
       </div>
       <div class="grid-4 grid-flush">
         <!-- Cloud Native -->
@@ -260,7 +348,7 @@
           </div>
           <div class="card-content" style="text-align: center;">
             <h3 class="card-title">Cloud Native</h3>
-            <p class="card-desc">Native integrations with AWS, GCP, and Azure telemetry.</p>
+            <p class="card-desc">Native integrations with AWS CloudWatch, GCP Cloud Monitoring, and Azure Monitor — unified into a single Prometheus-compatible view.</p>
           </div>
         </div>
         <!-- Kubernetes -->
@@ -270,7 +358,7 @@
           </div>
           <div class="card-content" style="text-align: center;">
             <h3 class="card-title">Kubernetes</h3>
-            <p class="card-desc">Deep visibility into pods, nodes, and cluster health.</p>
+            <p class="card-desc">Deep cluster visibility via kube-state-metrics, cAdvisor, and custom controllers — covering pod, node, deployment, and HPA health.</p>
           </div>
         </div>
         <!-- Service Mesh -->
@@ -280,7 +368,7 @@
           </div>
           <div class="card-content" style="text-align: center;">
             <h3 class="card-title">Service Mesh</h3>
-            <p class="card-desc">Istio and Linkerd distributed tracing and metrics.</p>
+            <p class="card-desc">End-to-end distributed tracing through Istio and Linkerd via Jaeger and Tempo — exposing latency, error rates, and dependency maps.</p>
           </div>
         </div>
         <!-- Databases -->
@@ -290,9 +378,90 @@
           </div>
           <div class="card-content" style="text-align: center;">
             <h3 class="card-title">Databases</h3>
-            <p class="card-desc">Query performance tracking for SQL and NoSQL stores.</p>
+            <p class="card-desc">Query performance, replication lag, and connection pool tracking for PostgreSQL, MySQL, MongoDB, and Redis using dedicated exporters.</p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step-by-Step Implementation Process -->
+  <section class="reveal" style="background: #0f172a; color: #fff; padding: 6rem 0;">
+    <div class="container">
+      <div class="section-header text-center" style="color: #fff;">
+        <span class="section-subtitle" style="color: var(--accent-color);">My Approach</span>
+        <h2 style="color: #fff;">How I Implement Observability</h2>
+        <p style="color: rgba(255,255,255,0.7);">A proven, battle-tested 5-step process I follow on every engagement — from first call to full handover.</p>
+      </div>
+      <div class="process-steps">
+        <!-- Step 1 -->
+        <div class="process-step-card">
+          <div class="process-step-num">01</div>
+          <div class="process-step-body">
+            <h3>Discovery &amp; Audit</h3>
+            <p>I begin with a deep-dive audit of your current infrastructure — mapping all services, data sources, existing monitors, and alert rules. I identify blind spots, noisy alerts, missing traces, and telemetry gaps before writing a single line of config.</p>
+            <ul class="process-checklist">
+              <li><i class="fas fa-check"></i> Architecture topology mapping</li>
+              <li><i class="fas fa-check"></i> Existing tooling &amp; gap analysis</li>
+              <li><i class="fas fa-check"></i> Alert noise &amp; coverage report</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Step 2 -->
+        <div class="process-step-card">
+          <div class="process-step-num">02</div>
+          <div class="process-step-body">
+            <h3>Architecture Design</h3>
+            <p>Based on the audit, I design a right-sized observability stack using Infrastructure as Code (Terraform + Helm). I choose tools that fit your scale, budget, and team skill set — prioritising vendor-neutral, open-source solutions where possible.</p>
+            <ul class="process-checklist">
+              <li><i class="fas fa-check"></i> Stack selection &amp; IaC blueprints</li>
+              <li><i class="fas fa-check"></i> Retention &amp; cost modelling</li>
+              <li><i class="fas fa-check"></i> SLI/SLO objective definition</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Step 3 -->
+        <div class="process-step-card">
+          <div class="process-step-num">03</div>
+          <div class="process-step-body">
+            <h3>Deployment &amp; Instrumentation</h3>
+            <p>I deploy and configure the full stack — Prometheus, Grafana, Loki, Tempo, Alertmanager — and instrument your services with OpenTelemetry SDKs. Everything is version-controlled, reproducible, and deployed to staging before production.</p>
+            <ul class="process-checklist">
+              <li><i class="fas fa-check"></i> GitOps-driven deployment</li>
+              <li><i class="fas fa-check"></i> OpenTelemetry auto-instrumentation</li>
+              <li><i class="fas fa-check"></i> Custom exporter &amp; scrape configs</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Step 4 -->
+        <div class="process-step-card">
+          <div class="process-step-num">04</div>
+          <div class="process-step-body">
+            <h3>Optimisation &amp; Validation</h3>
+            <p>Once live, I tune scrape intervals, cardinality, retention windows, and alert thresholds. I validate every SLO burn-rate alert against historical incidents to ensure pages are actionable and error budgets are accurately tracked.</p>
+            <ul class="process-checklist">
+              <li><i class="fas fa-check"></i> Query &amp; cardinality optimisation</li>
+              <li><i class="fas fa-check"></i> Burn-rate alert validation</li>
+              <li><i class="fas fa-check"></i> Dashboard performance tuning</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Step 5 -->
+        <div class="process-step-card">
+          <div class="process-step-num">05</div>
+          <div class="process-step-body">
+            <h3>Handover &amp; Ongoing Support</h3>
+            <p>I don't just build and disappear. I provide full documentation, runbooks, and hands-on training for your engineers. Optional retainer plans cover continuous tuning, SLO reviews, and priority incident support as your systems scale.</p>
+            <ul class="process-checklist">
+              <li><i class="fas fa-check"></i> Full runbooks &amp; documentation</li>
+              <li><i class="fas fa-check"></i> Engineer training sessions</li>
+              <li><i class="fas fa-check"></i> Optional monthly retainer</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="text-center" style="margin-top: 3rem;">
+        <a href="contact.html" class="btn btn-primary">Start with a Free Discovery Call <i class="fas fa-arrow-right"></i></a>
       </div>
     </div>
   </section>
@@ -305,7 +474,7 @@
           <a href="index.html" class="brand" style="margin-bottom: 1.5rem; display: inline-flex;">
             <i class="fas fa-chart-line"></i> SRE Consult
           </a>
-          <p>Premium SRE + DevOps + Monitoring + Observability Portfolio & Consulting. We ensure your infrastructure
+          <p>Premium SRE + DevOps + Monitoring + Observability Portfolio & Consulting. I ensure your infrastructure
             runs 24/7 with zero downtime.</p>
           <div class="social-links">
             <a href="#"><i class="fab fa-facebook-f"></i></a>
@@ -317,11 +486,11 @@
         <div class="footer-col">
           <h4>Quick Links</h4>
           <ul class="footer-links">
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="services.html">Our Services</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="services.html">My Services</a></li>
             <li><a href="portfolio.html">Portfolio</a></li>
             <li><a href="pricing.html">Pricing Plans</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="contact.html">Contact Me</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -355,3 +524,6 @@
 </body>
 
 </html>
+
+
+
